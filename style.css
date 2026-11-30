@@ -1,3 +1,4 @@
+
 body {
     display: flex;
     justify-content: center;
@@ -5,6 +6,11 @@ body {
     min-height: 100vh;
     margin: 0;
     font-family: Arial;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
 }
 
 .container {
@@ -28,6 +34,12 @@ body[data-page] {
     text-align: center;
     padding: 20px 0;
     box-sizing: border-box;
+}
+
+body:not([data-page]) nav {
+    position: absolute;
+    top: 10px;
+    left: 10px;
 }
 
 .feed-container {
