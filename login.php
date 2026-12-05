@@ -22,7 +22,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $_SESSION["username"] = $user["username"];
         $_SESSION["role"] = $user["role"];
 
-        header("Location: index.html");
+        if ($user["role"] === "moderator") {
+            header("Location: moderator/index.php");
+        } else {
+            header("Location: user/index.php");
+        }
+
         exit;
 
     } else {

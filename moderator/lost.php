@@ -1,0 +1,119 @@
+
+<?php
+session_start();
+
+if (!isset($_SESSION["user_id"])) {
+    header("Location: ../login.html");
+    exit;
+}
+
+if ($_SESSION["role"] !== "moderator") {
+    header("Location: ../user/index.php");
+    exit;
+}
+
+require_once "../config/database.php";
+
+$query = $conn->prepare("
+    SELECT posts.*, users.username
+    FROM posts
+    JOIN users ON posts.user_id = users.user_id
+    WHERE posts.post_type = 'lost'
+    ORDER BY posts.created_at DESC
+");
+
+$query->execute();
+$lostItems = $query->fetchAll(PDO::FETCH_ASSOC);
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost Items</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>Lost & Found</h2>
+
+    <div class="nav-links">
+        <a href="index.php">Dashboard</a>
+        <a href="lost.php">Lost Items</a>
+        <a href="found.php">Found Items</a>
+        <a href="../logout.php">Logout</a>
+    </div>
+</nav>
+
+<main class="dashboard-container">
+
+    <h1>Lost Items</h1>
+    <p>View all lost-item reports submitted by students.</p>
+
+    <div class="posts-grid">
+
+        <?php if (count($lostItems) > 0): ?>
+
+            <?php foreach ($lostItems as $item): ?>
+
+                <div class="item-card">
+
+                    <?php if (!empty($item["image_path"])): ?>
+                        <img
+                            src="../uploads/<?php echo htmlspecialchars($item["image_path"]); ?>"
+                            alt="Lost item"
+                        >
+                    <?php else: ?>
+                        <div class="no-image">No Image</div>
+                    <?php endif; ?>
+
+                    <div class="item-content">
+
+                        <h3>
+                            <?php echo htmlspecialchars($item["title"]); ?>
+                        </h3>
+
+                        <p>
+                            <?php echo htmlspecialchars($item["description"]); ?>
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            <?php echo htmlspecialchars($item["location"]); ?>
+                        </p>
+
+                        <p>
+                            <strong>Date Lost:</strong>
+                            <?php echo htmlspecialchars($item["date_lost_found"]); ?>
+                        </p>
+
+                        <p>
+                            <strong>Reported by:</strong>
+                            <?php echo htmlspecialchars($item["username"]); ?>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <?php echo htmlspecialchars($item["status"]); ?>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        <?php else: ?>
+
+            <p>No lost items have been reported yet.</p>
+
+        <?php endif; ?>
+
+    </div>
+
+</main>
+
+</body>
+</html>
