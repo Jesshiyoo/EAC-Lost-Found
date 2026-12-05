@@ -10,19 +10,21 @@
         <h2>Register</h2>
 
         <form action="register.php" method="POST" class="register-form">
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="email" name="email" placeholder="Email" required> 
-            <input 
-                type="password"
-                id="password"
-                name="password"
+
+            <input type="text" name="username"
+                placeholder="Username" required>
+
+            <input type="email" name="email"
+                placeholder="Email" required>
+
+            <input type="password" name="password"
                 placeholder="Password"
                 pattern="(?=.*[a-z])(?=.*[A-Z]).{8,}"
-                title="Password must contain at least 8 characters, one uppercase letter, and one lowercase letter."
-                required
-            >
+                title="At least 8 characters, one uppercase and one lowercase letter."
+                required>
+
             <button type="submit">Register</button>
-        </form>
+         </form>
 
         <p>Already have an account?
             <a href="login.html">Login</a>
