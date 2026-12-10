@@ -45,6 +45,11 @@ $lostItems = $query->fetchAll(PDO::FETCH_ASSOC);
         <a href="found.php">Found Items</a>
         <a href="../logout.php">Logout</a>
     </div>
+    
+    <div class="nav-logo">
+        <img src="../images/logo.jpg" alt="Lost and Found Logo">
+    </div>
+    
 </nav>
 
 <main class="dashboard-container">
@@ -116,4 +121,10 @@ $lostItems = $query->fetchAll(PDO::FETCH_ASSOC);
 </main>
 
 </body>
+<footer class="site-footer">
+    <h3>EAC Lost & Found</h3>
+    <p>Emilio Aguinaldo College - Cavite</p>
+    <p>Helping students reconnect with their lost belongings.</p>
+    <small>&copy; 2026 EAC Lost & Found. All rights reserved.</small>
+</footer>
 </html>

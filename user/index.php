@@ -32,6 +32,10 @@ if ($_SESSION["role"] !== "user") {
         <a href="found.php">Found Items</a>
     </div>
 
+    <div class="nav-logo">
+        <img src="../images/logo.jpg" alt="Lost and Found Logo">
+    </div>
+
     <a href="../logout.php" class="logout-link">Logout</a>
 </nav>
 
@@ -63,4 +67,12 @@ if ($_SESSION["role"] !== "user") {
 </main>
 
 </body>
+
+<footer class="site-footer">
+    <h3>EAC Lost & Found</h3>
+    <p>Emilio Aguinaldo College - Cavite</p>
+    <p>Helping students reconnect with their lost belongings.</p>
+    <small>&copy; 2026 EAC Lost & Found. All rights reserved.</small>
+</footer>
+
 </html>
