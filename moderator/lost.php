@@ -99,10 +99,114 @@ $lostItems = $query->fetchAll(PDO::FETCH_ASSOC);
                             <?php echo htmlspecialchars($item["username"]); ?>
                         </p>
 
-                        <p>
+                                                <p>
                             <strong>Status:</strong>
                             <?php echo htmlspecialchars($item["status"]); ?>
                         </p>
+
+                        <!-- USER COMMENTS AND REPLIES -->
+                        <div class="comment-section">
+
+                            <h4>User Comments</h4>
+
+                            <?php
+                            $commentQuery = $conn->prepare("
+                                SELECT comments.*, users.username
+                                FROM comments
+                                JOIN users ON comments.user_id = users.user_id
+                                WHERE comments.post_id = ?
+                                ORDER BY comments.created_at ASC
+                            ");
+
+                            $commentQuery->execute([$item["post_id"]]);
+                            $allComments = $commentQuery->fetchAll(PDO::FETCH_ASSOC);
+
+                            $mainComments = [];
+
+                            foreach ($allComments as $comment) {
+                                if ($comment["parent_comment_id"] === null) {
+                                    $mainComments[] = $comment;
+                                }
+                            }
+                            ?>
+
+                            <?php if (count($mainComments) > 0): ?>
+
+                                <?php foreach ($mainComments as $comment): ?>
+
+                                    <div class="comment" id="comment-<?php echo $comment["comment_id"]; ?>">
+
+                                        <strong>
+                                            <?php echo htmlspecialchars($comment["username"]); ?>
+                                        </strong>
+
+                                        <p>
+                                            <?php echo nl2br(htmlspecialchars($comment["comment_text"])); ?>
+                                        </p>
+
+                                        <small>
+                                            <?php echo htmlspecialchars($comment["created_at"]); ?>
+                                        </small>
+
+                                        <!-- REPLIES -->
+                                        <?php foreach ($allComments as $reply): ?>
+
+                                            <?php if ($reply["parent_comment_id"] == $comment["comment_id"]): ?>
+
+                                                <div class="comment-reply">
+
+                                                    <strong>
+                                                        <?php echo htmlspecialchars($reply["username"]); ?>
+                                                    </strong>
+
+                                                    <p>
+                                                        <?php echo nl2br(htmlspecialchars($reply["comment_text"])); ?>
+                                                    </p>
+
+                                                    <small>
+                                                        <?php echo htmlspecialchars($reply["created_at"]); ?>
+                                                    </small>
+
+                                                </div>
+
+                                            <?php endif; ?>
+
+                                        <?php endforeach; ?>
+
+                                        <!-- MODERATOR REPLY FORM -->
+                                        <?php if ($item["status"] === "active"): ?>
+
+                                            <form method="POST" action="../user/lost.php" class="reply-form">
+
+                                                <input type="hidden" name="post_id"
+                                                    value="<?php echo $item["post_id"]; ?>">
+
+                                                <input type="hidden" name="parent_comment_id"
+                                                    value="<?php echo $comment["comment_id"]; ?>">
+
+                                                <textarea name="comment_text"
+                                                    placeholder="Reply to this comment..."
+                                                    required></textarea>
+
+                                                <button type="submit" name="submit_reply">
+                                                    Reply
+                                                </button>
+
+                                            </form>
+
+                                        <?php endif; ?>
+
+                                    </div>
+
+                                <?php endforeach; ?>
+
+                            <?php else: ?>
+
+                                <p class="no-comments">No comments yet.</p>
+
+                            <?php endif; ?>
+
+                        </div>
 
                     </div>
 
