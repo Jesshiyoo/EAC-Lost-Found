@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -6,7 +5,6 @@ if (!isset($_SESSION["user_id"])) {
     header("Location: ../login.html");
     exit;
 }
-
 if ($_SESSION["role"] !== "user") {
     header("Location: ../moderator/index.php");
     exit;
@@ -62,8 +60,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($message === "") {
             $stmt = $conn->prepare(
                 "INSERT INTO posts
-                (user_id, post_type, title, description, location,
-                 date_lost_found, image_path)
+                (user_id, post_type, title, description, location, date_lost_found, image_path)
                 VALUES (?, 'lost', ?, ?, ?, ?, ?)"
             );
 
@@ -82,35 +79,29 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Report Lost Item</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
 <nav class="top-navigation">
-    <h2 class="logo">Lost & Found</h2>
-
+    <div class="nav-brand">
+        <img src="../images/logo.jpg" alt="EAC Logo">
+        <h2>EAC Lost & Found</h2>
+    </div>
     <div class="nav-links">
-        <a href="index.php">Home</a>
-        <a href="lost.php" class="active">Lost Items</a>
+        <a href="index.php" class="active">Home</a>
+        <a href="lost.php">Lost Items</a>
         <a href="found.php">Found Items</a>
+        <a href="../logout.php" class="logout-link">Logout</a>
     </div>
-    
-    <div class="nav-logo">
-       <img src="../images/logo.jpg" alt="Lost and Found Logo">
-    </div>
-
-    <a href="../logout.php" class="logout-link">Logout</a>
 </nav>
 
 <main class="report-page">
-
     <h1>Report a Lost Item</h1>
     <p>Fill in the details of the item you lost.</p>
 
@@ -119,7 +110,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 
     <form method="POST" enctype="multipart/form-data" class="report-form">
-
         <label>Item Name</label>
         <input type="text" name="title" maxlength="150" required>
 
@@ -133,25 +123,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input type="date" name="date_lost_found" required>
 
         <label>Upload Image</label>
-        <input type="file" name="image"
-               accept="image/jpeg,image/png,image/webp">
+        <input type="file" name="image" accept="image/jpeg,image/png,image/webp">
 
         <div class="report-actions">
             <a href="lost.php" class="cancel-button">Cancel</a>
             <button type="submit" class="submit-button">Submit Report</button>
         </div>
-
     </form>
-
 </main>
-
 </body>
-
-<footer class="site-footer">
-    <h3>EAC Lost & Found</h3>
-    <p>Emilio Aguinaldo College - Cavite</p>
-    <p>Helping students reconnect with their lost belongings.</p>
-    <small>&copy; 2026 EAC Lost & Found. All rights reserved.</small>
-</footer>
-
 </html>

@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -6,39 +5,32 @@ if (!isset($_SESSION["user_id"])) {
     header("Location: ../login.html");
     exit;
 }
-
 if ($_SESSION["role"] !== "user") {
     header("Location: ../moderator/index.php");
     exit;
 }
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>User Dashboard</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
 <nav class="top-navigation">
-    <h2 class="logo">Lost & Found</h2>
-
+    <div class="nav-brand">
+        <img src="../images/logo.jpg" alt="EAC Logo">
+        <h2>EAC Lost & Found</h2>
+    </div>
     <div class="nav-links">
         <a href="index.php" class="active">Home</a>
         <a href="lost.php">Lost Items</a>
         <a href="found.php">Found Items</a>
+        <a href="../logout.php" class="logout-link">Logout</a>
     </div>
-
-    <div class="nav-logo">
-        <img src="../images/logo.jpg" alt="Lost and Found Logo">
-    </div>
-
-    <a href="../logout.php" class="logout-link">Logout</a>
 </nav>
-
 <main class="page-content">
     <section class="welcome-section">
         <h1>Welcome, <?= htmlspecialchars($_SESSION["username"]) ?>!</h1>
@@ -65,14 +57,5 @@ if ($_SESSION["role"] !== "user") {
         </div>
     </section>
 </main>
-
 </body>
-
-<footer class="site-footer">
-    <h3>EAC Lost & Found</h3>
-    <p>Emilio Aguinaldo College - Cavite</p>
-    <p>Helping students reconnect with their lost belongings.</p>
-    <small>&copy; 2026 EAC Lost & Found. All rights reserved.</small>
-</footer>
-
 </html>
